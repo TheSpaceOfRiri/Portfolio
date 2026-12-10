@@ -1,0 +1,4499 @@
+/* ============================================================
+   Rubida Islam Oishe — Portfolio (refined)
+   Stack: plain HTML + CSS + vanilla JS, Google Fonts
+   (Antonio, Montserrat, Mr De Haviland), Font Awesome 6.
+   Landing page design preserved from the original site.
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #F8F7F2;
+    --text-color: #263653;
+    --card-bg: rgba(255, 255, 255, 0.62);
+    --grid-color: rgba(135, 155, 193, 0.10);
+    --accent-color: #879BC1;
+    --accent-lavender: #B9A8DE;
+    --secondary-text: #536A89;
+    --hero-text: #263653;
+    --hero-accent: #879BC1;
+    --wash-blue: #B9C9DF;
+    --wash-lavender: #D8D0E9;
+    --card-border: rgba(135, 155, 193, 0.35);
+    --label-bg: rgba(135, 155, 193, 0.16);
+    --section-divider: rgba(38, 54, 83, 0.12);
+    --img-bg: #E7E2F2;
+    --icon-gradient: linear-gradient(135deg, #879BC1, #B9C9DF);
+}
+
+body.dark-mode {
+    --bg-color: #0B1224;
+    --surface: #111D35;
+    --elevated: rgba(32, 47, 79, 0.55);
+    --text-color: #F4F5FA;
+    --card-bg: rgba(25, 39, 68, 0.55);
+    --grid-color: rgba(145, 172, 213, 0.07);
+    --accent-color: #91ACD5;
+    --accent-lavender: #AFA3D5;
+    --secondary-text: #B8C3D8;
+    --hero-text: #F4F5FA;
+    --hero-accent: #91ACD5;
+    --card-border: rgba(145, 172, 213, 0.18);
+    --label-bg: rgba(145, 172, 213, 0.14);
+    --section-divider: rgba(145, 172, 213, 0.14);
+    --img-bg: #202F4F;
+    --icon-gradient: linear-gradient(135deg, #202F4F, #91ACD5);
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* Light mode — Watercolour Wash: paper grain + one soft lavender
+       wash bottom-left, over a faint blue grid. The watercolour
+       texture now lives only as a selective accent in the hero
+       (#home::before) and as per-section organic washes — never as
+       one fixed image across the whole site. */
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15 0 0 0 0 0.20 0 0 0 0 0.32 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(720px 560px at 6% 94%, rgba(216, 208, 233, 0.45), transparent 70%),
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 240px 240px, auto, 50px 50px, 50px 50px;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+    background-repeat: repeat, no-repeat, repeat, repeat;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-color);
+    transition: background-color 0.6s ease, color 0.6s ease;
+    overflow-x: hidden;
+}
+
+/* Dark mode — premium professional: deep midnight navy with a subtle
+   vertical gradient and one very soft indigo glow. No stars, no grid,
+   no neon, no celestial decoration. */
+body.dark-mode {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.72 0 0 0 0 0.60 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(900px 620px at 82% -5%, rgba(175, 163, 213, 0.10), transparent 65%),
+        linear-gradient(180deg, #0B1224 0%, #111D35 100%);
+    background-size: 240px 240px, auto, auto;
+}
+
+img {
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* ---------- Smooth theme transition: a soft fade ----------
+   Switching themes fades through the new theme's own background
+   colour: a full-screen veil (JS) fades in, the whole design
+   system swaps underneath it, then the veil fades out to reveal
+   the new theme. No dimming to black, no white flash, no flip.
+   While .theme-animating is present, every colour, border and
+   shadow change also eases over 0.6s. Reduced-motion users get
+   an instant swap (JS). */
+.theme-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    background: #F8F7F2;
+    transition: opacity 0.32s ease;
+}
+
+body.theme-animating *,
+body.theme-animating *::before,
+body.theme-animating *::after {
+    transition: background-color 0.6s ease, border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease, fill 0.6s ease !important;
+    transition-delay: 0s !important;
+}
+
+/* Skip to content (accessibility) */
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 16px;
+    z-index: 2000;
+    background: #263653;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* ---------- WhatsApp floating button ---------- */
+.whatsapp-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    animation: pulse-whatsapp 2s infinite;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-button i {
+    color: #fff;
+    font-size: 2rem;
+}
+
+@keyframes pulse-whatsapp {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70%  { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* ---------- Navigation (deep-navy pill, preserved) ---------- */
+.navbar {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #263653;
+    padding: 8px 12px 8px 30px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    z-index: 999;
+    max-width: calc(100vw - 24px);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: rgba(248, 247, 242, 0.65);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-links a.active {
+    color: #fff;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.hire-btn {
+    background-color: #fff;
+    color: #263653;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.hire-btn:hover {
+    transform: scale(1.05);
+}
+
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: rgba(248, 247, 242, 0.25);
+    margin: 0 15px;
+    flex-shrink: 0;
+}
+
+.nav-settings {
+    color: rgba(248, 247, 242, 0.65);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    padding: 4px;
+}
+
+.nav-settings:hover {
+    color: #fff;
+}
+
+/* Brand shown only on the mobile/tablet bar */
+.nav-brand {
+    display: none;
+}
+
+/* Hamburger (visible <= 1024px) */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px 10px;
+    line-height: 1;
+}
+
+.nav-mobile-panel {
+    display: none;
+    position: fixed;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(420px, calc(100vw - 24px));
+    background-color: #263653;
+    border-radius: 20px;
+    padding: 14px 10px;
+    z-index: 998;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.nav-mobile-panel.open {
+    display: block;
+}
+
+.nav-mobile-panel a {
+    display: block;
+    color: rgba(248, 247, 242, 0.75);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 12px;
+}
+
+.nav-mobile-panel a:hover,
+.nav-mobile-panel a.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Generic sections ---------- */
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    scroll-margin-top: 90px;
+    /* Stacking context so section ::before washes/blobs sit behind
+       content (z-index: -1) and clipped decorative shapes stay in
+       their own section. */
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.section-heading {
+    font-family: 'Antonio', sans-serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+.section-sub {
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+/* Light inner pages breathe: roomier vertical rhythm and an
+   organic, staggered arrangement instead of rigid rows. */
+body:not(.dark-mode) .section:not(#home) {
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+/* About keeps its four-card row, but the 2nd and 4th cards sit
+   lower, like clouds at different heights; cards get a soft,
+   slightly irregular edge instead of a strict rectangle. */
+body:not(.dark-mode) .about-cards-row .about-showcase-card:nth-child(2),
+body:not(.dark-mode) .about-cards-row .about-showcase-card:nth-child(4) {
+    margin-top: 28px;
+}
+body:not(.dark-mode) .about-showcase-card {
+    border-radius: 28px 18px 26px 20px;
+}
+
+/* Skills: the middle card drifts lower; cards soften. */
+body:not(.dark-mode) .skills-container .skill-card:nth-child(2) {
+    margin-top: 28px;
+}
+body:not(.dark-mode) .skill-card,
+body:not(.dark-mode) .research-card {
+    border-radius: 24px;
+}
+
+/* ---------- Per-section backgrounds ----------
+   Every section has its own surface (light / dark) so the page reads
+   as a sequence of distinct spaces, not one continuous background. */
+/* Section separation: in dark mode a hairline divider helps the
+   close-valued navy surfaces read as separate chapters. In light
+   mode the distinct washes and blobs do that job, so no divider. */
+body.dark-mode .section:not(#home) {
+    border-top: 1px solid var(--section-divider);
+}
+
+/* ---------- Light: pastel-sky foundations for inner pages ----------
+   The landing hero keeps its own watercolour composition exactly.
+   Every inner section gets its own crop of the same sky image: a
+   different background-position per section, a translucent ivory /
+   lavender / blush overlay (lighter where the sky should breathe,
+   stronger where text is dense), over the section's own ivory tint
+   as the base. The organic wash blobs stay as a second soft layer. */
+#about, #education, #skills, #projects,
+#research, #writing, #creative, #hire {
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+#about {
+    background-color: #FCFBF6;
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.80) 0%, rgba(248, 247, 242, 0.66) 50%, rgba(242, 239, 248, 0.78) 100%), url("images/pastel-sky.jpg");
+    background-position: 15% 25%;
+}
+#education {
+    background-color: #EFEDF5;
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.82) 0%, rgba(248, 247, 242, 0.70) 50%, rgba(234, 240, 247, 0.80) 100%), url("images/pastel-sky.jpg");
+    background-position: 85% 20%;
+}
+#skills {
+    background-color: #EAF0F7;
+    background-image: linear-gradient(180deg, rgba(242, 239, 248, 0.78) 0%, rgba(248, 247, 242, 0.64) 50%, rgba(248, 247, 242, 0.76) 100%), url("images/pastel-sky.jpg");
+    background-position: 50% 35%;
+}
+#projects {
+    background-color: #E9EEF5;
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.76) 0%, rgba(248, 247, 242, 0.62) 50%, rgba(242, 239, 248, 0.76) 100%), url("images/pastel-sky.jpg");
+    background-position: 75% 55%;
+}
+#research {
+    background-color: #F2EFF8;
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.80) 0%, rgba(248, 247, 242, 0.68) 50%, rgba(234, 240, 247, 0.78) 100%), url("images/pastel-sky.jpg");
+    background-position: 35% 15%;
+}
+#writing {
+    background-color: #EAF0F7;
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.84) 0%, rgba(248, 247, 242, 0.72) 50%, rgba(248, 247, 242, 0.82) 100%), url("images/pastel-sky.jpg");
+    background-position: 10% 50%;
+}
+#creative {
+    background-color: #F1EFF7;
+    background-image: linear-gradient(180deg, rgba(242, 239, 248, 0.78) 0%, rgba(248, 247, 242, 0.64) 50%, rgba(248, 247, 242, 0.76) 100%), url("images/pastel-sky.jpg");
+    background-position: 60% 85%;
+}
+#hire {
+    background-image: linear-gradient(180deg, rgba(248, 247, 242, 0.80) 0%, rgba(248, 247, 242, 0.66) 50%, rgba(244, 230, 232, 0.78) 100%), url("images/pastel-sky.jpg");
+    background-position: 45% 30%;
+}
+
+body.dark-mode #about {
+    background-color: #111D35;
+}
+body.dark-mode #education {
+    background-color: #0B1224;
+}
+body.dark-mode #skills {
+    background-color: #192744;
+}
+body.dark-mode #experience {
+    background-color: #111D35;
+}
+body.dark-mode #projects {
+    background-color: #0B1224;
+}
+body.dark-mode #research {
+    background-color: #192744;
+}
+body.dark-mode #writing {
+    background-color: #0B1224;
+}
+body.dark-mode #creative {
+    background-color: #192744;
+}
+body.dark-mode #hire {
+    background-image: linear-gradient(180deg, #111D35 0%, #0B1224 100%);
+}
+
+/* ---------- Light: organic wash blobs (one per section) ----------
+   Each section gets its own soft, irregular wash shape in powder
+   blue / lavender / muted blue, sitting behind the content
+   (z-index: -1, inside the section stacking context). Text areas
+   stay clean — blobs live at edges and behind tinted cards. */
+.section:not(#home)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#about::before {
+    width: 460px; height: 400px;
+    top: -40px; right: -30px;
+    background: radial-gradient(closest-side, rgba(185, 201, 223, 0.55), transparent 72%);
+    border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%;
+}
+#about::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 380px; height: 340px;
+    bottom: -70px; left: -40px;
+    background: radial-gradient(closest-side, rgba(216, 208, 233, 0.5), transparent 72%);
+    border-radius: 45% 55% 48% 52% / 58% 42% 60% 40%;
+}
+#education::before {
+    width: 420px; height: 360px;
+    bottom: -60px; left: -40px;
+    background: radial-gradient(closest-side, rgba(216, 208, 233, 0.55), transparent 72%);
+    border-radius: 45% 55% 48% 52% / 58% 42% 60% 40%;
+}
+#skills::before {
+    width: 400px; height: 420px;
+    top: 10%; right: -50px;
+    background: radial-gradient(closest-side, rgba(135, 155, 193, 0.32), transparent 72%);
+    border-radius: 52% 48% 60% 40% / 45% 58% 42% 55%;
+}
+#projects::before {
+    width: 480px; height: 420px;
+    bottom: -50px; right: -40px;
+    background: radial-gradient(closest-side, rgba(216, 208, 233, 0.5), transparent 72%);
+    border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
+}
+#projects::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 360px; height: 320px;
+    top: -40px; left: -30px;
+    background: radial-gradient(closest-side, rgba(185, 201, 223, 0.45), transparent 72%);
+    border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%;
+}
+#research::before {
+    width: 380px; height: 340px;
+    top: -20px; left: 8%;
+    background: radial-gradient(closest-side, rgba(185, 201, 223, 0.5), transparent 72%);
+    border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%;
+}
+#writing::before {
+    width: 420px; height: 380px;
+    bottom: -40px; left: -30px;
+    background: radial-gradient(closest-side, rgba(135, 155, 193, 0.3), transparent 72%);
+    border-radius: 58% 42% 48% 52% / 45% 55% 48% 52%;
+}
+#creative::before {
+    width: 400px; height: 360px;
+    top: -30px; right: 6%;
+    background: radial-gradient(closest-side, rgba(185, 201, 223, 0.5), transparent 72%);
+    border-radius: 50% 50% 55% 45% / 58% 42% 55% 45%;
+}
+#hire::before {
+    width: 460px; height: 400px;
+    bottom: -60px; left: 10%;
+    background: radial-gradient(closest-side, rgba(216, 208, 233, 0.5), transparent 72%);
+    border-radius: 55% 45% 52% 48% / 48% 52% 55% 45%;
+}
+
+/* Dark sections never get the light blobs. */
+body.dark-mode .section:not(#home)::before,
+body.dark-mode #about::after,
+body.dark-mode #projects::after {
+    display: none;
+}
+
+/* ---------- Dark: galaxy foundations for inner pages ----------
+   The landing hero keeps its own moonlit-mountain poster exactly.
+   Every inner section gets its own crop of the same galaxy image:
+   a different background-position per section, a dark navy overlay
+   (stronger where text is dense, lighter where the nebula should
+   breathe) and a faint indigo/violet glow for atmospheric light.
+   The solid navy background-color underneath stays as the base, so
+   contrast never depends on the image alone. No stars, no grids,
+   no neon, no glow-everywhere. */
+body.dark-mode #about,
+body.dark-mode #education,
+body.dark-mode #skills,
+body.dark-mode #projects,
+body.dark-mode #research,
+body.dark-mode #writing,
+body.dark-mode #creative,
+body.dark-mode #hire,
+body.dark-mode .footer {
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+body.dark-mode #about {
+    background-image: radial-gradient(720px 460px at 88% 0%, rgba(175, 163, 213, 0.10), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.80) 0%, rgba(11, 18, 36, 0.72) 55%, rgba(11, 18, 36, 0.84) 100%), url("images/galaxy.jpg");
+    background-position: 15% 20%;
+}
+body.dark-mode #education {
+    background-image: radial-gradient(640px 420px at 8% 100%, rgba(145, 172, 213, 0.09), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.84) 0%, rgba(11, 18, 36, 0.76) 55%, rgba(11, 18, 36, 0.86) 100%), url("images/galaxy.jpg");
+    background-position: 85% 15%;
+}
+body.dark-mode #skills {
+    background-image: radial-gradient(760px 480px at 92% 100%, rgba(175, 163, 213, 0.09), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.70) 55%, rgba(11, 18, 36, 0.82) 100%), url("images/galaxy.jpg");
+    background-position: 50% 30%;
+}
+body.dark-mode #projects {
+    background-image: radial-gradient(820px 500px at 8% 0%, rgba(175, 163, 213, 0.10), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.76) 0%, rgba(11, 18, 36, 0.68) 55%, rgba(11, 18, 36, 0.80) 100%), url("images/galaxy.jpg");
+    background-position: 75% 60%;
+}
+body.dark-mode #research {
+    background-image: radial-gradient(680px 440px at 90% 100%, rgba(145, 172, 213, 0.09), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.80) 0%, rgba(11, 18, 36, 0.72) 55%, rgba(11, 18, 36, 0.84) 100%), url("images/galaxy.jpg");
+    background-position: 35% 45%;
+}
+body.dark-mode #writing {
+    background-image: radial-gradient(700px 440px at 8% 0%, rgba(145, 172, 213, 0.09), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.84) 0%, rgba(11, 18, 36, 0.76) 55%, rgba(11, 18, 36, 0.86) 100%), url("images/galaxy.jpg");
+    background-position: 10% 40%;
+}
+body.dark-mode #creative {
+    background-image: radial-gradient(680px 420px at 92% 0%, rgba(175, 163, 213, 0.10), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.70) 55%, rgba(11, 18, 36, 0.82) 100%), url("images/galaxy.jpg");
+    background-position: 60% 85%;
+}
+body.dark-mode #hire {
+    background-image: radial-gradient(760px 480px at 85% 0%, rgba(175, 163, 213, 0.10), transparent 70%), linear-gradient(180deg, rgba(11, 18, 36, 0.80) 0%, rgba(11, 18, 36, 0.72) 55%, rgba(11, 18, 36, 0.84) 100%), url("images/galaxy.jpg");
+    background-position: 45% 20%;
+}
+
+/* ---------- HERO / LANDING (preserved design) ---------- */
+#home {
+    min-height: 100svh;
+    padding: 150px 0 130px;
+    justify-content: center;
+}
+
+/* Light hero only: the real watercolour texture as a selective
+   accent behind the character area — never a full-site wallpaper. */
+#home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("images/watercolour-wash.jpg");
+    background-size: 980px auto;
+    background-position: right -60px top -30px;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.dark-mode #home::before {
+    display: none;
+}
+
+.portfolio-container {
+    display: flex;
+    align-items: center;
+    width: 95%;
+    max-width: 1400px;
+}
+
+.line {
+    height: 3px;
+    background-color: var(--hero-accent);
+    flex-grow: 1;
+}
+
+.center-stage {
+    position: relative;
+    margin: 0 20px;
+}
+
+.big-text {
+    font-family: 'Antonio', sans-serif;
+    font-size: clamp(5rem, 15vw, 15rem);
+    color: var(--hero-text);
+    display: flex;
+    line-height: 1;
+    z-index: 1;
+}
+
+.spacer {
+    width: 220px;
+}
+
+.signature {
+    font-family: 'Mr De Haviland', cursive;
+    color: var(--hero-text);
+    font-size: clamp(3rem, 7vw, 6rem);
+    position: absolute;
+    top: -80px;
+    left: -89px;
+    z-index: 10;
+}
+
+.subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hero-text);
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.character-wrapper {
+    position: absolute;
+    left: 48%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.character-img {
+    display: block;
+    height: 26rem;
+    width: auto;
+}
+
+/* Hero bottom row: left content + right socials (the only hero change) */
+.home-bottom-content {
+    position: absolute;
+    bottom: -185px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 92vw);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.home-bottom-left {
+    text-align: left;
+}
+
+.available-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff;
+    color: #263653;
+    border: 1px solid var(--hero-accent);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(47, 72, 88, 0.08);
+}
+
+.available-badge .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+
+.home-tagline {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--hero-text);
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.home-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.see-work-btn {
+    background-color: #263653;
+    color: #F8F7F2;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(47, 72, 88, 0.2);
+}
+
+.see-work-btn:hover {
+    background-color: #536A89;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 72, 88, 0.3);
+}
+
+.scroll-down-btn {
+    background-color: #fff;
+    color: #263653;
+    border: 2px solid var(--hero-accent);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-down-btn:hover {
+    background-color: #263653;
+    color: #F8F7F2;
+    border-color: #263653;
+    transform: translateY(3px);
+}
+
+/* Mobile light hero pieces (shown only <=768px in light mode) */
+.hero-photo {
+    display: none;
+}
+
+.hero-card-role,
+.hire-me-btn,
+.hero-card-foot {
+    display: none;
+}
+
+/* Reference-design hero pieces (shown only <=768px in light mode) */
+.hero-badge-top,
+.hero-motto,
+.hero-quote,
+.hero-stats,
+.hero-sparkle {
+    display: none;
+}
+
+/* Hero socials (right side) */
+.home-socials {
+    text-align: right;
+}
+
+.socials-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--hero-text);
+    opacity: 0.75;
+    margin-bottom: 14px;
+}
+
+.socials-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #263653;
+    border: 2px solid var(--hero-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background-color: #263653;
+    color: #F8F7F2;
+    border-color: #263653;
+    transform: translateY(-3px);
+}
+
+/* ---------- DARK MODE — Dreamy Night Sky (professional) ---------- */
+/* Same hero composition as light mode; only colours change. */
+body.dark-mode .signature {
+    color: #F4F5FA;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .socials-label {
+    color: #B8C3D8;
+}
+
+body.dark-mode .home-tagline {
+    color: #F4F5FA;
+}
+
+body.dark-mode .available-badge {
+    background-color: #192744;
+    color: #F4F5FA;
+    border-color: rgba(145, 172, 213, 0.35);
+}
+
+body.dark-mode .see-work-btn {
+    background-color: #91ACD5;
+    color: #0B1224;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .see-work-btn:hover {
+    background-color: #AFA3D5;
+    color: #0B1224;
+    transform: translateY(-2px);
+}
+
+body.dark-mode .social-btn,
+body.dark-mode .scroll-down-btn {
+    background-color: #192744;
+    color: #F4F5FA;
+    border-color: rgba(145, 172, 213, 0.5);
+}
+
+body.dark-mode .scroll-down-btn:hover,
+body.dark-mode .social-btn:hover {
+    background-color: #91ACD5;
+    color: #0B1224;
+    border-color: #91ACD5;
+}
+
+/* Dark content panels are frosted glass over the galaxy: the
+   translucent card colour lets the nebula show through, and the
+   blur keeps text crisp. The hero and its controls are untouched. */
+body.dark-mode .about-showcase-card,
+body.dark-mode .skill-card,
+body.dark-mode .timeline-content,
+body.dark-mode .project-card,
+body.dark-mode .research-card,
+body.dark-mode .writing-card,
+body.dark-mode .creative-slot,
+body.dark-mode .hire-contact-card,
+body.dark-mode .hire-left,
+body.dark-mode .hire-right {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Light content panels are layered glass over the sky: the
+   translucent card colour lets the clouds show through, and the
+   blur keeps text crisp. Dark mode has its own glass rule. */
+body:not(.dark-mode) .about-showcase-card,
+body:not(.dark-mode) .skill-card,
+body:not(.dark-mode) .timeline-content,
+body:not(.dark-mode) .project-card,
+body:not(.dark-mode) .research-card,
+body:not(.dark-mode) .writing-card,
+body:not(.dark-mode) .creative-slot,
+body:not(.dark-mode) .hire-contact-card,
+body:not(.dark-mode) .hire-right {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Deep-indigo nav in dark mode, accent-blue Hire Me */
+body.dark-mode .navbar {
+    background-color: #111D35;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+body.dark-mode .nav-mobile-panel {
+    background-color: #192744;
+    border: 1px solid rgba(145, 172, 213, 0.25);
+}
+
+body.dark-mode .hire-btn {
+    background-color: #91ACD5;
+    color: #0B1224;
+}
+
+body.dark-mode .skip-link {
+    background-color: #111D35;
+}
+
+body.dark-mode .footer {
+    background-color: #111D35;
+    background-image: linear-gradient(180deg, rgba(11, 18, 36, 0.82) 0%, rgba(11, 18, 36, 0.88) 100%), url("images/galaxy.jpg");
+    background-position: 80% 90%;
+    border-top: 1px solid rgba(145, 172, 213, 0.20);
+}
+
+body.dark-mode .legendary-text {
+    background: linear-gradient(135deg, #91ACD5, #AFA3D5);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group textarea:focus {
+    box-shadow: 0 0 0 3px rgba(145, 172, 213, 0.25);
+}
+
+/* Theme-aware card borders: in dark mode the thin border stays;
+   in light mode cards lose hard borders in favour of soft shadows
+   and tinted surfaces (see the light-softening rule below). */
+body.dark-mode .skill-card,
+body.dark-mode .timeline-content,
+body.dark-mode .project-card,
+body.dark-mode .research-card,
+body.dark-mode .writing-card,
+body.dark-mode .hire-right {
+    border: 1px solid var(--card-border);
+}
+
+/* Light mode softening: no hard borders on cards — soft shadows
+   and tinted surfaces instead. (Dark keeps its borders via the
+   body.dark-mode rules above, which outrank this one.) */
+.skill-card,
+.timeline-content,
+.project-card,
+.research-card,
+.writing-card,
+.hire-right {
+    border: none;
+    box-shadow: 0 12px 32px rgba(38, 54, 83, 0.10);
+}
+
+/* ---------- Decorative theme elements ---------- */
+/* Botanical sprigs (light mode only — delicate watercolour-journal detail) */
+#home {
+    position: relative;
+}
+
+.about-section {
+    position: relative;
+}
+
+.sprig {
+    position: absolute;
+    color: var(--accent-color);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sprig-hero {
+    width: 84px;
+    top: 150px;
+    right: 3%;
+    transform: rotate(14deg);
+}
+
+.sprig-about {
+    width: 76px;
+    top: 64px;
+    right: 6%;
+    transform: rotate(10deg);
+}
+
+body.dark-mode .sprig {
+    display: none;
+}
+
+/* ---------- About ---------- */
+.about-section {
+    padding: 100px 20px;
+    min-height: 100vh;
+}
+
+.about-heading {
+    font-family: 'Antonio', sans-serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+/* About showcase: four cards, image on top, title + text below. */
+.about-lede {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 44px;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.about-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.about-showcase-card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(38, 54, 83, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.about-showcase-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+body.dark-mode .about-showcase-card {
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.about-showcase-img {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background-color: var(--img-bg);
+}
+
+.about-showcase-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+}
+
+.about-showcase-body {
+    padding: 24px 22px 26px;
+}
+
+.about-showcase-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.about-showcase-text {
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--secondary-text);
+}
+
+.image-upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.about-showcase-img:hover .image-upload-overlay,
+.project-image:hover .image-upload-overlay,
+.writing-image:hover .image-upload-overlay {
+    opacity: 1;
+}
+
+.upload-label {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.upload-label:hover {
+    transform: scale(1.1);
+}
+
+.upload-label i {
+    font-size: 2.5rem;
+}
+
+.upload-label-small {
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-label-small:hover {
+    transform: scale(1.2);
+}
+
+.upload-label-small i {
+    font-size: 2rem;
+}
+
+/* ---------- Skills ---------- */
+.skills-section {
+    padding: 100px 20px;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+body.dark-mode .skill-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .skill-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.skill-percentage {
+    font-family: 'Antonio', sans-serif;
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.skill-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.skill-description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--secondary-text);
+}
+
+/* Languages & tools chip groups */
+.tools-area {
+    max-width: 1440px;
+    margin: 60px auto 0;
+    width: 100%;
+}
+
+.tools-title {
+    font-family: 'Antonio', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tool-group {
+    margin-bottom: 26px;
+}
+
+.tool-group h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-text);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    list-style: none;
+}
+
+.chip {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1.5px solid var(--accent-color);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.chip:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+    transform: translateY(-2px);
+}
+
+/* ---------- Journey: Education + Experience side by side ----------
+   One page, two columns: Education on the left, Experience on the
+   right, each with its own timeline line and column title, under
+   one big "Experience" heading. The Experience column keeps its
+   own anchor so the nav still jumps straight to the page. */
+.journey-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.journey-col-title {
+    font-family: 'Antonio', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--section-divider);
+    padding-bottom: 14px;
+    margin-bottom: 36px;
+}
+
+.journey-col-title i {
+    color: var(--accent-color);
+    font-size: 1.4rem;
+}
+
+.experience-part {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    .journey-columns {
+        grid-template-columns: 1fr;
+        gap: 72px;
+    }
+}
+
+/* Single centred timeline for work experience. */
+.experience-timeline-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ---------- Education ---------- */
+.education-section {
+    padding: 100px 20px;
+}
+
+.education-timeline {
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Education timeline markers are rings, distinct from the filled
+   dots used in the Experience timeline. */
+.education-timeline .timeline-dot {
+    width: 14px;
+    height: 14px;
+    background-color: var(--card-bg);
+    border: 3px solid var(--accent-color);
+    left: -37px;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 50px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent-color);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    border: 3px solid var(--bg-color);
+}
+
+.timeline-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .timeline-content {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.timeline-content:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+body.dark-mode .timeline-content:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.experience-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.experience-year {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.experience-company {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.experience-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--secondary-text);
+}
+
+/* ---------- Projects ---------- */
+.projects-section {
+    padding: 100px 20px;
+}
+
+.project-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid var(--accent-color);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .project-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .project-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.project-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+/* Styled cover for projects with no screenshot — never a fake screenshot */
+.project-cover {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #B9C9DF 0%, #D8D0E9 55%, #879BC1 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #263653;
+}
+
+body.dark-mode .project-cover {
+    background: linear-gradient(135deg, #0B1224 0%, #202F4F 55%, #91ACD5 100%);
+    color: #F4F5FA;
+}
+
+.project-cover i {
+    font-size: 2.6rem;
+    opacity: 0.95;
+}
+
+.project-cover span {
+    font-family: 'Antonio', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: #263653;
+    color: #F8F7F2;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.project-body {
+    padding: 24px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+
+.project-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--secondary-text);
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    list-style: none;
+}
+
+.project-tags li {
+    background-color: var(--bg-color);
+    border: 1px solid var(--accent-color);
+    color: var(--text-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.project-link.github {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.project-link.github:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+.project-link.demo {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--accent-color);
+}
+
+.project-link.demo:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+    transform: translateY(-2px);
+}
+
+.projects-note {
+    max-width: 1440px;
+    margin: 40px auto 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--secondary-text);
+}
+
+.projects-note a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* ---------- Research ---------- */
+.research-section {
+    padding: 100px 20px;
+}
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.research-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .research-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.research-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .research-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.research-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.research-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.research-card:hover .research-image img {
+    transform: scale(1.06);
+}
+
+.research-body {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.research-label {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    background-color: var(--label-bg);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.research-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.research-date {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    margin-bottom: 12px;
+}
+
+.research-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--secondary-text);
+    flex-grow: 1;
+}
+
+.research-text a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.research-team {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--secondary-text);
+    margin-top: 12px;
+}
+
+/* Research interest chips */
+.research-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    flex-grow: 1;
+    align-items: flex-start;
+    align-content: flex-start;
+}
+
+.research-interests li {
+    background-color: var(--bg-color);
+    border: 1.5px solid var(--accent-color);
+    color: var(--text-color);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.research-placeholder-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    background: var(--icon-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    font-size: 1.6rem;
+}
+
+/* Research interests — icon + label on one row, like the reference */
+.research-interests-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.research-interests-head .research-placeholder-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.research-interests-head .research-label {
+    margin-bottom: 0;
+}
+
+.research-sparkle {
+    color: var(--accent-color);
+    font-size: 1rem;
+    margin-left: 4px;
+}
+
+/* Research interests — 2x2 cards with icon, title, description, arrow */
+.interest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.interest-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--bg-color);
+    border: 1.5px solid rgba(135, 155, 193, 0.35);
+    border-radius: 18px;
+    padding: 18px 16px;
+    transition: all 0.3s ease;
+}
+
+.interest-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border-color: var(--accent-color);
+}
+
+.interest-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--label-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+}
+
+.interest-text {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.interest-text h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.interest-text p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--secondary-text);
+    margin: 0;
+}
+
+.interest-arrow {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--label-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.interest-item:hover .interest-arrow {
+    transform: translateX(3px);
+}
+
+/* ---------- Writing ---------- */
+.writing-section {
+    padding: 100px 20px;
+}
+
+.writing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: start;
+}
+
+.writing-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .writing-card {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.writing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .writing-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.writing-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.writing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.writing-card:hover .writing-image img {
+    transform: scale(1.06);
+}
+
+.writing-body {
+    padding: 22px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.writing-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.writing-date {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    margin-bottom: 12px;
+}
+
+.writing-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--secondary-text);
+    flex-grow: 1;
+}
+
+.writing-text a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.writing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.writing-link:hover {
+    text-decoration: underline;
+}
+
+/* Poem cards */
+.poem-text {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    flex-grow: 1;
+}
+
+.poem-text p {
+    margin: 0 0 14px;
+}
+
+.poem-text p:last-child {
+    margin-bottom: 0;
+}
+
+.poem-card {
+    height: 436px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.poem-card .writing-body {
+    min-height: 0;
+}
+
+.poem-card .poem-text {
+    overflow: hidden;
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+}
+
+.poem-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.poem-foot .writing-link {
+    margin-top: 0;
+}
+
+.poem-read-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.poem-read-btn:hover {
+    text-decoration: underline;
+}
+
+/* Poem modal (full poem on click) */
+.poem-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.poem-modal.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.poem-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 18, 36, 0.72);
+}
+
+.poem-modal-card {
+    position: relative;
+    background: #F8F7F2;
+    border-radius: 18px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 32px 32px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .poem-modal-card {
+    background: #16223F;
+}
+
+.poem-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--secondary-text);
+    cursor: pointer;
+}
+
+.poem-modal-text {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+    flex-grow: 0;
+}
+
+.writing-more {
+    text-align: center;
+    margin: 36px auto 0;
+    font-size: 0.95rem;
+    color: var(--secondary-text);
+}
+
+.writing-more a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Empty-state writing cards */
+.writing-card.empty {
+    border: 2px dashed var(--accent-color);
+    box-shadow: none;
+    align-items: stretch;
+    text-align: center;
+}
+
+.writing-card.empty .writing-body {
+    align-items: center;
+    justify-content: center;
+    padding: 36px 24px;
+    min-height: 240px;
+}
+
+.writing-empty-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    background: var(--icon-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    font-size: 1.6rem;
+}
+
+/* ---------- Creative (Art Gallery) ---------- */
+.creative-section {
+    padding: 100px 20px;
+}
+
+.creative-block {
+    max-width: 1440px;
+    margin: 0 auto 70px;
+    width: 100%;
+}
+
+.creative-block:last-child {
+    margin-bottom: 0;
+}
+
+.creative-block-head {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.creative-block-head h3 {
+    font-family: 'Antonio', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.creative-block-head p {
+    color: var(--secondary-text);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.creative-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.creative-slot {
+    border: 2px dashed var(--accent-color);
+    border-radius: 18px;
+    background-color: var(--card-bg);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--secondary-text);
+    transition: all 0.3s ease;
+}
+
+.creative-slot:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.creative-slot i {
+    font-size: 2rem;
+    color: var(--accent-color);
+}
+
+.creative-slot span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0 16px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Artwork cards: same width (the 3-column grid), same 16:9 frame,
+   so every piece shows in full with no cropping. */
+.creative-artwork {
+    margin: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background-color: var(--card-bg);
+    transition: all 0.3s ease;
+}
+
+.creative-artwork:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.creative-artwork img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Hire / Contact ---------- */
+.hire-section {
+    padding: 100px 20px;
+    min-height: 100vh;
+}
+
+.hire-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+    align-items: center;
+    width: 100%;
+}
+
+.hire-left {
+    padding-right: 40px;
+}
+
+.hire-heading {
+    font-family: 'Antonio', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--text-color);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.highlight-text {
+    color: var(--text-color);
+}
+
+.legendary-text {
+    background: linear-gradient(135deg, #879BC1, #B9A8DE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hire-subtext {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--secondary-text);
+    margin-bottom: 40px;
+}
+
+.hire-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-color);
+}
+
+.info-item a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.info-item a:hover {
+    text-decoration: underline;
+}
+
+.info-item i {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.hire-contact-cards {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hire-contact-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--accent-color);
+    color: var(--text-color);
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.hire-contact-card:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+    transform: translateY(-2px);
+}
+
+.hire-right {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .hire-right {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: var(--bg-color);
+    border: 1px solid var(--accent-color);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(135, 155, 193, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.send-btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 16px 40px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.form-note {
+    font-size: 0.88rem;
+    color: var(--secondary-text);
+    line-height: 1.6;
+    min-height: 1.4em;
+}
+
+.form-note.success {
+    color: #2e9e5b;
+    font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #263653;
+    padding: 40px 20px;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: rgba(248, 247, 242, 0.6);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #fff;
+}
+
+.footer-copyright {
+    color: rgba(248, 247, 242, 0.5);
+    font-size: 0.9rem;
+}
+
+.footer-built {
+    color: rgba(248, 247, 242, 0.4);
+    font-size: 0.85rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .spacer {
+        width: 140px;
+    }
+
+    .character-img {
+        height: 22rem;
+    }
+
+    #home {
+        padding-top: 320px;
+    }
+
+    /* Hamburger navigation */
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* Mobile/tablet: a real top navigation bar — full width, brand on
+       the left, hamburger + theme toggle on the right — instead of a
+       small floating pill. */
+    .navbar {
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-width: none;
+        border-radius: 0;
+        padding: 10px 18px;
+        justify-content: flex-start;
+        background-color: rgba(38, 54, 83, 0.97);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-brand {
+        display: block;
+        font-family: 'Mr De Haviland', cursive;
+        font-size: 1.9rem;
+        line-height: 1;
+        color: #F8F7F2;
+        text-decoration: none;
+        padding-top: 2px;
+    }
+
+    .nav-divider {
+        display: none;
+    }
+
+    .nav-mobile-panel {
+        top: 64px;
+    }
+
+    .nav-mobile-panel.open {
+        display: block;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .line {
+        display: none;
+    }
+
+    .spacer {
+        width: 140px;
+    }
+
+    .whatsapp-button {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .whatsapp-button i {
+        font-size: 1.8rem;
+    }
+
+    .navbar {
+        top: 16px;
+        padding: 8px 10px 8px 16px;
+    }
+
+    .nav-mobile-panel {
+        top: 64px;
+    }
+
+    /* Hero: stack the bottom row, keep design recognisable */
+    #home {
+        padding-top: 300px;
+        padding-bottom: 340px;
+    }
+
+    .signature {
+        top: -62px;
+        left: -30px;
+    }
+
+    .character-img {
+        height: 20rem;
+    }
+
+    .home-bottom-content {
+        bottom: -300px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        width: min(560px, 92vw);
+        text-align: left;
+    }
+
+    .home-bottom-left {
+        text-align: left;
+    }
+
+    .home-socials {
+        text-align: left;
+    }
+
+    .socials-row {
+        justify-content: flex-start;
+    }
+
+    .home-tagline {
+        font-size: 0.9rem;
+    }
+
+    .see-work-btn {
+        padding: 12px 28px;
+        font-size: 0.85rem;
+    }
+
+    .scroll-down-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+
+    .about-heading {
+        margin-bottom: 16px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 30px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-dot {
+        left: -26px;
+    }
+
+    .experience-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Mobile: tighter vertical rhythm, less empty space top/bottom */
+    .section:not(#home),
+    body:not(.dark-mode) .section:not(#home) {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    /* Mobile: project cards become compact horizontal rows — a small
+       thumbnail on the left, title + links on the right — instead of
+       tall full-width cards. Descriptions and tag lists stay in the
+       markup (and on desktop/tablet) but are hidden here to keep
+       each card short, like a link-preview strip. */
+    .project-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .project-card .project-image {
+        width: 118px;
+        height: 118px;
+        flex-shrink: 0;
+    }
+
+    .project-card .project-body {
+        padding: 14px 16px;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .project-card .project-title {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    .project-card .project-desc,
+    .project-card .project-tags {
+        display: none;
+    }
+
+    .project-card .project-link {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .featured-badge {
+        display: none;
+    }
+
+    .creative-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .creative-slot {
+        aspect-ratio: 16 / 9;
+    }
+
+    .hire-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hire-left {
+        padding-right: 0;
+    }
+
+    .hire-right {
+        padding: 30px 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .footer-copyright {
+        font-size: 0.85rem;
+    }
+
+    /* Light-mode sprigs hide on small screens */
+    .sprig {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    #home {
+        padding-top: 280px;
+        padding-bottom: 320px;
+    }
+
+    .character-img {
+        height: 16rem;
+    }
+
+    .big-text {
+        font-size: clamp(2.8rem, 13vw, 4rem);
+    }
+
+    .spacer {
+        width: 90px;
+    }
+
+    .signature {
+        top: -48px;
+        left: -10px;
+        font-size: clamp(2.2rem, 9vw, 3rem);
+    }
+
+    .subtitle {
+        font-size: 0.6rem;
+        letter-spacing: 3px;
+        top: -12px;
+        right: 6px;
+    }
+
+    .available-badge {
+        font-size: 0.75rem;
+        padding: 8px 16px;
+    }
+
+    .home-tagline {
+        font-size: 0.85rem;
+    }
+
+    .home-bottom-content {
+        bottom: -280px;
+        gap: 20px;
+    }
+
+    .social-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.05rem;
+    }
+
+    .home-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .section-heading {
+        font-size: 2.5rem;
+    }
+
+    .project-card .project-image {
+        width: 96px;
+        height: 96px;
+    }
+
+    .whatsapp-button {
+        width: 50px;
+        height: 50px;
+    }
+
+    .whatsapp-button i {
+        font-size: 1.6rem;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
+
+/* --- Light hero: tablet + phone (<=1024px), stacked layout ---
+   The desktop hero is an absolute-positioned composition (signature
+   overlapping the heading, character overlapping PORTFOLIO, bottom row
+   hanging 300px below). On tablet and phone widths that composition
+   collapses into overlaps, so here it becomes a clean stacked flow:
+   signature, heading, subtitle, character, then badge / tagline /
+   buttons / socials, all centred, nothing overlapping. */
+@media (max-width: 1024px) {
+    body:not(.dark-mode) #home {
+        padding: 110px 24px 70px;
+        min-height: 0;
+    }
+
+    body:not(.dark-mode) .portfolio-container {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+
+    body:not(.dark-mode) .line,
+    body:not(.dark-mode) .sprig {
+        display: none;
+    }
+
+    body:not(.dark-mode) .center-stage {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    body:not(.dark-mode) .signature {
+        position: static;
+        font-size: clamp(2.8rem, 11vw, 5rem);
+        line-height: 1.1;
+    }
+
+    body:not(.dark-mode) .big-text {
+        font-size: clamp(2.8rem, 15.5vw, 7rem);
+        justify-content: center;
+    }
+
+    body:not(.dark-mode) .spacer {
+        display: none;
+    }
+
+    body:not(.dark-mode) .subtitle {
+        position: static;
+        margin-top: 12px;
+        letter-spacing: 4px;
+    }
+
+    body:not(.dark-mode) .character-wrapper {
+        position: static;
+        transform: none;
+        margin-top: 26px;
+    }
+
+    body:not(.dark-mode) .character-img {
+        height: 16rem;
+        margin: 0 auto;
+    }
+
+    body:not(.dark-mode) .home-bottom-content {
+        position: static;
+        transform: none;
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 26px;
+        margin-top: 30px;
+        padding: 0;
+        text-align: center;
+    }
+
+    body:not(.dark-mode) .home-bottom-left {
+        text-align: center;
+    }
+
+    body:not(.dark-mode) .home-tagline {
+        margin-bottom: 22px;
+    }
+
+    body:not(.dark-mode) .home-actions {
+        justify-content: center;
+    }
+
+    body:not(.dark-mode) .home-socials {
+        text-align: center;
+    }
+
+    body:not(.dark-mode) .socials-row {
+        justify-content: center;
+    }
+}
+
+/* --- Light hero: phones (<=768px), reference design ---
+   Rubida's reference: script logo + pill nav on top, availability
+   pill, big blue-script name over her photo, role lines, then a
+   white glass card (quote, stars + project count, buttons, footer)
+   and the socials below. Her own photo is a background-removed PNG
+   cutout (hero-photo-cutout.png), so she blends into the
+   pastel sky like the reference. Replaces the navy photo+card hero
+   on phones only; tablet light, desktop and all of dark are untouched. */
+@media (max-width: 768px) {
+    /* Airy top: transparent bar, navy script brand, one pill for the
+       hamburger + theme toggle (two half-rounded buttons). */
+    body:not(.dark-mode) .navbar {
+        background: transparent;
+        box-shadow: none;
+        top: 14px;
+        padding: 0 20px;
+        gap: 0;
+    }
+
+    body:not(.dark-mode) .nav-brand {
+        color: #263653;
+        font-size: 2.2rem;
+    }
+
+    body:not(.dark-mode) .nav-toggle {
+        background: rgba(255, 255, 255, 0.65);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        border-radius: 999px 0 0 999px;
+        color: #263653;
+        width: 48px;
+        height: 44px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body:not(.dark-mode) .nav-settings {
+        background: rgba(255, 255, 255, 0.65);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        border-radius: 0 999px 999px 0;
+        border-left: 1px solid rgba(38, 54, 83, 0.15);
+        color: #263653;
+        width: 48px;
+        height: 44px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body:not(.dark-mode) #home {
+        padding: 96px 0 0;
+        min-height: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: #F8F7F2;
+    }
+
+    /* Her photo as a panel behind the top of the hero (not a
+       full-height background: on a tall hero the cover scaling
+       pushed her face down behind the card). The panel is 58svh,
+       positioned so her face sits in its upper half, clear of
+       the card that overlaps the panel's lower part. */
+    body:not(.dark-mode) .hero-photo {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 58svh;
+        background-image: url("images/hero-bg.jpg");
+        background-size: cover;
+        background-position: 50% 55%;
+        z-index: 0;
+    }
+
+    body:not(.dark-mode) .center-stage {
+        display: block;
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        width: 100%;
+        padding: 0 20px;
+        text-align: left;
+    }
+
+    body:not(.dark-mode) .character-wrapper {
+        position: static;
+        transform: none;
+        margin-top: 0;
+    }
+
+    /* No PORTFOLIO heading, no character, no old badge, no arrow here. */
+    body:not(.dark-mode) .big-text,
+    body:not(.dark-mode) .character-img,
+    body:not(.dark-mode) .available-badge,
+    body:not(.dark-mode) .scroll-down-btn {
+        display: none;
+    }
+
+    body:not(.dark-mode) .hero-badge-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(135, 155, 193, 0.5);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #263653;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 10px rgba(38, 54, 83, 0.08);
+    }
+
+    body:not(.dark-mode) .hero-badge-top .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3B5B8C;
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    /* Big name in flow, blue script over navy serif */
+    body:not(.dark-mode) .signature {
+        position: static;
+        text-shadow: none;
+    }
+
+    body:not(.dark-mode) .signature .sig-script {
+        display: block;
+        color: #3B5B8C;
+        font-size: clamp(3.8rem, 17vw, 5.5rem);
+    }
+
+    body:not(.dark-mode) .signature .sig-serif {
+        display: block;
+        color: #263653;
+        font-size: clamp(2.4rem, 11vw, 3.4rem);
+    }
+
+    body:not(.dark-mode) .subtitle {
+        display: block;
+        position: static;
+        margin-top: 14px;
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+        color: #263653;
+    }
+
+    body:not(.dark-mode) .hero-motto {
+        display: block;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 4px;
+        color: #536A89;
+    }
+
+    body:not(.dark-mode) .hero-card-role,
+    body:not(.dark-mode) .home-tagline {
+        display: none;
+    }
+
+    /* A soft veil, not a panel: the photo shows right through it.
+       The white is light (0.50 at the top, fading to 0.06), the
+       shadow is gone, and a stronger blur does the frosting — the
+       card is visible as a hazy patch over the photo, dissolving
+       at the bottom, with no hard edge anywhere. */
+    body:not(.dark-mode) .home-bottom-left {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.38) 45%, rgba(255, 255, 255, 0.18) 75%, rgba(255, 255, 255, 0.06) 100%);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: none;
+        border-radius: 28px;
+        padding: 28px 24px 22px;
+        margin: 28px 16px 0;
+        box-shadow: none;
+    }
+
+    /* Star badge straddling the card's top edge */
+    body:not(.dark-mode) .home-bottom-left::before {
+        content: "\2726";
+        top: -14px;
+        width: 28px;
+        height: 28px;
+        background: #fff;
+        border: 1.5px solid #879BC1;
+        border-radius: 50%;
+        color: #3B5B8C;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateX(-50%);
+    }
+
+    body:not(.dark-mode) .hero-quote {
+        display: block;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.45rem;
+        line-height: 1.45;
+        color: #263653;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    body:not(.dark-mode) .hero-quote em {
+        font-style: italic;
+        color: #3B5B8C;
+    }
+
+    body:not(.dark-mode) .hero-stats {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    body:not(.dark-mode) .hero-stars {
+        color: #263653;
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    body:not(.dark-mode) .hero-stats-sep {
+        width: 1px;
+        height: 18px;
+        background: rgba(38, 54, 83, 0.3);
+    }
+
+    body:not(.dark-mode) .hero-stats-count {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #536A89;
+    }
+
+    body:not(.dark-mode) .see-work-btn {
+        background: #263653;
+        color: #F8F7F2;
+        box-shadow: 0 4px 12px rgba(38, 54, 83, 0.25);
+    }
+
+    body:not(.dark-mode) .hire-me-btn {
+        display: inline-block;
+        background: transparent;
+        color: #263653;
+        border: 1.5px solid #879BC1;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+    }
+
+    body:not(.dark-mode) .hero-card-foot {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    body:not(.dark-mode) .hero-card-avail {
+        color: #263653;
+    }
+
+    body:not(.dark-mode) .hero-card-avail .dot {
+        background: #3B5B8C;
+    }
+
+    body:not(.dark-mode) .hero-card-contact {
+        color: #263653;
+        border-left: 1px solid rgba(38, 54, 83, 0.25);
+        padding-left: 16px;
+    }
+
+    /* Socials: five real profiles only, no label */
+    body:not(.dark-mode) .home-socials {
+        margin-top: 22px;
+        padding-bottom: 32px;
+    }
+
+    body:not(.dark-mode) .socials-label {
+        display: none;
+    }
+
+    /* Decorative sparkles */
+    body:not(.dark-mode) .hero-sparkle {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        color: #879BC1;
+        font-size: 18px;
+    }
+
+    body:not(.dark-mode) .hero-sparkle-1 {
+        top: 148px;
+        right: 26px;
+    }
+
+    body:not(.dark-mode) .hero-sparkle-2 {
+        top: 470px;
+        left: 14px;
+        font-size: 14px;
+    }
+}
+
+/* --- Phones (<=768px): smaller socials, smaller cards --- */
+@media (max-width: 768px) {
+    /* All seven social buttons fit one row on most phones and wrap
+       neatly centred on the narrowest ones. */
+    .socials-row {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .social-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    /* Cards stop feeling huge: shorter images, tighter padding. */
+    .about-showcase-img {
+        height: 150px;
+    }
+
+    .about-showcase-body {
+        padding: 18px 20px 22px;
+    }
+
+    .skill-card {
+        padding: 26px 20px;
+    }
+
+    .research-image {
+        height: 150px;
+    }
+
+    .research-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .about-cards-row {
+        grid-template-columns: 1fr;
+    }
+
+    .about-lede {
+        font-size: 1.05rem;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   TWO DESIGN SYSTEMS
+   Light = editorial magazine rhythm. Dark = structured panels.
+   Same HTML; theme-specific layouts via body.dark-mode.
+   ============================================================ */
+
+/* ---------- Light editorial: heading rhythm ----------
+   About + Education open left-aligned with a small accent rule;
+   every other section stays centred. */
+.about-heading {
+    align-self: stretch;
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.about-heading::after {
+    content: '';
+    display: block;
+    width: 84px;
+    height: 3px;
+    background: var(--accent-color);
+    margin-top: 16px;
+}
+
+.about-lede {
+    align-self: stretch;
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.education-section .section-heading {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.education-section .section-heading::after {
+    content: '';
+    display: block;
+    width: 84px;
+    height: 3px;
+    background: var(--accent-color);
+    margin: 16px auto 0;
+}
+
+/* ---------- Projects: one uniform grid, both modes ----------
+   Every card is the same vertical card — big image on top, title,
+   description, tags and links below — in a 3-column grid, like the
+   reference. No featured/wide spans, no horizontal cards. */
+
+/* ---------- Light editorial: magazine research feature ----------
+   The PostVac paper becomes a large horizontal feature; the other
+   two cards sit side by side below it. */
+.research-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.research-card:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+}
+
+.research-card:first-child .research-image {
+    width: 42%;
+    height: 320px;
+    flex-shrink: 0;
+}
+
+.research-card:first-child .research-body {
+    flex: 1;
+    padding: 36px 40px;
+    justify-content: center;
+}
+
+.research-card:first-child .research-title {
+    font-size: 1.55rem;
+    line-height: 1.4;
+}
+
+/* Research: all three cards full-width stacked rows, so the
+   interests 2x2 grid has the same room as the reference design. */
+.research-card:nth-child(2),
+.research-card:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Dark: structured profile (About) ----------
+   Who I Am is a tall portrait panel on the left; the other three
+   cards become horizontal panels on the right. */
+body.dark-mode .about-cards-row {
+    grid-template-columns: 1.05fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 20px;
+}
+
+body.dark-mode .about-showcase-card {
+    border-radius: 10px;
+}
+
+body.dark-mode .about-showcase-card:first-child {
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .about-showcase-card:first-child .about-showcase-img {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+body.dark-mode .about-showcase-card:not(:first-child) {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+body.dark-mode .about-showcase-card:not(:first-child) .about-showcase-img {
+    width: 150px;
+    height: auto;
+    min-height: 150px;
+    flex-shrink: 0;
+}
+
+body.dark-mode .about-showcase-card:not(:first-child) .about-showcase-body {
+    flex: 1;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ---------- Dark: structured academic timeline (Education) ----------
+   Compact grid rows: a distinct year/title panel on the left,
+   degree + description in an elevated panel on the right. */
+body.dark-mode .education-timeline {
+    padding-left: 0;
+}
+
+body.dark-mode .education-timeline::before {
+    display: none;
+}
+
+body.dark-mode .education-timeline .timeline-dot {
+    display: none;
+}
+
+body.dark-mode .education-timeline .timeline-item {
+    margin-bottom: 16px;
+}
+
+body.dark-mode .education-timeline .timeline-content {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 0 24px;
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+}
+
+body.dark-mode .education-timeline .experience-header {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    background: #111D35;
+    padding: 24px 20px;
+    margin: 0;
+}
+
+body.dark-mode .education-timeline .experience-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+body.dark-mode .education-timeline .experience-company {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 22px 24px 0;
+    margin-bottom: 6px;
+}
+
+body.dark-mode .education-timeline .experience-description {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 24px 22px;
+}
+
+/* ---------- Dark: structured career history (Experience) ----------
+   Distinct panels with a left accent border and a clear header row. */
+body.dark-mode .experience-part .timeline {
+    padding-left: 0;
+}
+
+body.dark-mode .experience-part .timeline::before {
+    display: none;
+}
+
+body.dark-mode .experience-part .timeline-dot {
+    display: none;
+}
+
+body.dark-mode .experience-part .timeline-item {
+    margin-bottom: 20px;
+}
+
+body.dark-mode .experience-part .timeline-content {
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-color);
+    padding: 26px 28px;
+}
+
+body.dark-mode .timeline-content:hover {
+    transform: none;
+}
+
+body.dark-mode .experience-year {
+    background: #91ACD5;
+    color: #0B1224;
+    border-radius: 6px;
+}
+
+/* ---------- Dark: technical capability panels (Skills) ----------
+   Flatter bordered panels with a header row (percentage + name)
+   and rectangular tech labels. */
+body.dark-mode .skill-card {
+    border-radius: 10px;
+    text-align: left;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+}
+
+body.dark-mode .skill-card:hover {
+    transform: none;
+}
+
+body.dark-mode .skill-percentage {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 2rem;
+    margin: 0;
+    align-self: center;
+}
+
+body.dark-mode .skill-name {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    align-self: center;
+}
+
+body.dark-mode .skill-description {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 16px;
+}
+
+body.dark-mode .tools-title,
+body.dark-mode .tool-group h3 {
+    text-align: left;
+}
+
+body.dark-mode .chip-row {
+    justify-content: flex-start;
+}
+
+body.dark-mode .chip {
+    border-radius: 6px;
+    border-width: 1px;
+    background: #111D35;
+}
+
+/* ---------- Dark: project cards (same uniform grid as light) ---------- */
+body.dark-mode .project-card:hover {
+    transform: translateY(-4px);
+}
+
+body.dark-mode .project-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #D5DCEC;
+}
+
+body.dark-mode .project-tags li {
+    border-radius: 6px;
+    background: #111D35;
+    border-color: rgba(145, 172, 213, 0.3);
+}
+
+body.dark-mode .project-links {
+    border-top: 1px solid rgba(145, 172, 213, 0.16);
+    padding-top: 18px;
+}
+
+body.dark-mode .project-link {
+    border-radius: 8px;
+}
+
+body.dark-mode .project-link.github {
+    background: #91ACD5;
+    color: #0B1224;
+}
+
+body.dark-mode .featured-badge {
+    background: #91ACD5;
+    color: #0B1224;
+}
+
+body.dark-mode .filter-btn {
+    border-radius: 8px;
+}
+
+/* ---------- Dark: academic research presentation ----------
+   Publication and interests side by side; the Final Year Design
+   Project is a separate full-width row below. */
+body.dark-mode .research-card {
+    border-radius: 10px;
+}
+
+body.dark-mode .research-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+}
+
+body.dark-mode .research-card:nth-child(1) .research-image {
+    width: 100%;
+    height: 180px;
+}
+
+body.dark-mode .research-card:nth-child(1) .research-body {
+    padding: 26px;
+}
+
+body.dark-mode .research-card:nth-child(1) .research-title {
+    font-size: 1.2rem;
+}
+
+body.dark-mode .research-card:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+body.dark-mode .research-card:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+body.dark-mode .research-interests li {
+    border-radius: 6px;
+    background: #111D35;
+    border: 1px solid rgba(145, 172, 213, 0.35);
+}
+
+body.dark-mode .interest-item {
+    background: #111D35;
+    border: 1px solid rgba(145, 172, 213, 0.35);
+}
+
+body.dark-mode .interest-item:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .research-placeholder-icon {
+    border-radius: 10px;
+}
+
+/* ---------- Dark: split-panel contact ---------- */
+body.dark-mode .hire-left {
+    background: rgba(25, 39, 68, 0.55);
+    border: 1px solid rgba(145, 172, 213, 0.16);
+    border-radius: 12px;
+    padding: 40px;
+}
+
+body.dark-mode .hire-right {
+    background: rgba(32, 47, 79, 0.55);
+    border-radius: 12px;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: #111D35;
+    border-color: rgba(145, 172, 213, 0.25);
+}
+
+body.dark-mode .hire-contact-card {
+    border-radius: 8px;
+    background: #111D35;
+}
+
+body.dark-mode .send-btn {
+    background: #91ACD5;
+    color: #0B1224;
+    border-radius: 8px;
+}
+
+/* ---------- Two-system responsive ---------- */
+/* Projects: uniform 3-col -> 2-col on tablets only (769-1024px).
+   On phones the grid is 1 column. This rule used to sit in the
+   <=1024px block below, where it overrode the phone 1-col rule in
+   light mode — dark had its own later 1-col override, which is why
+   dark looked right and light broke into two squeezed columns with
+   truncated titles and clipped buttons. */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Dark: About portrait on top, panels below in one column */
+    body.dark-mode .about-cards-row {
+        grid-template-columns: 1fr;
+    }
+
+    body.dark-mode .about-showcase-card:first-child {
+        grid-row: auto;
+    }
+
+    body.dark-mode .about-showcase-card:first-child .about-showcase-img {
+        height: 260px;
+        flex: none;
+    }
+
+    /* Dark: contact split -> stacked */
+    body.dark-mode .hire-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    body.dark-mode .hire-left {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Light: research feature stacks; project gallery single column */
+    .research-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Research interests: stack the 2x2 cards on phones */
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-card:first-child {
+        grid-column: auto;
+        flex-direction: column;
+    }
+
+    .research-card:first-child .research-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .research-card:first-child .research-body {
+        padding: 26px;
+    }
+
+    .research-card:first-child .research-title {
+        font-size: 1.2rem;
+    }
+
+    /* Dark: projects 2-col -> 1-col; research panels stack; education stacks */
+    body.dark-mode .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.dark-mode .research-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.dark-mode .research-card:nth-child(1),
+    body.dark-mode .research-card:nth-child(2),
+    body.dark-mode .research-card:nth-child(3) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    body.dark-mode .education-timeline .timeline-content {
+        grid-template-columns: 1fr;
+    }
+
+    body.dark-mode .education-timeline .experience-header {
+        grid-column: auto;
+        grid-row: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 20px;
+    }
+
+    body.dark-mode .education-timeline .experience-company {
+        grid-column: auto;
+        grid-row: auto;
+        padding: 18px 20px 0;
+    }
+
+    body.dark-mode .education-timeline .experience-description {
+        grid-column: auto;
+        grid-row: auto;
+        padding: 0 20px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    body.dark-mode .about-showcase-card:not(:first-child) .about-showcase-img {
+        width: 110px;
+        min-height: 110px;
+    }
+
+    body.dark-mode .hire-left {
+        padding: 26px 22px;
+    }
+}
+
+/* ============================================================
+   CINEMATIC DARK HERO
+   Dark mode only: the landing page becomes a full-screen
+   illustrated poster — cinematic-hero.jpg as a full-bleed
+   background, the name on the left, a vertical navigation on
+   the right (desktop), and an explore arrow at bottom centre.
+   The light hero composition is untouched.
+   ============================================================ */
+
+/* The mobile poster image is hidden by default; it only appears
+   in dark mode on small screens (see the responsive block below). */
+.dark-hero-mobile-img {
+    display: none;
+}
+
+@keyframes hero-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* --- Dark hero canvas: full-bleed illustration + scrims --- */
+body.dark-mode #home {
+    min-height: 100svh;
+    padding: 0;
+    justify-content: center;
+    background-color: #0B1224;
+    background-image:
+        linear-gradient(90deg, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.5) 30%, rgba(11, 18, 36, 0.12) 55%, transparent 72%),
+        linear-gradient(270deg, rgba(11, 18, 36, 0.5) 0%, rgba(11, 18, 36, 0.15) 12%, transparent 22%),
+        linear-gradient(180deg, transparent 55%, rgba(11, 18, 36, 0.55) 82%, rgba(11, 18, 36, 0.75) 100%),
+        url("images/cinematic-hero.jpg");
+    background-size: auto, auto, auto, cover;
+    background-position: 0 0, 0 0, 0 0, 62% 28%;
+    background-repeat: no-repeat;
+}
+
+/* --- Dark hero layout: the poster frame becomes the name block --- */
+body.dark-mode .portfolio-container {
+    width: 100%;
+    max-width: none;
+    padding: 0 6vw;
+    justify-content: flex-start;
+}
+
+body.dark-mode #home .line {
+    display: none;
+}
+
+body.dark-mode .center-stage {
+    position: static;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(600px, 58%);
+    text-align: left;
+}
+
+/* The name is the hero's main typography in dark mode:
+   script "Rubida" over a Playfair serif "Islam Oishe", like the
+   reference poster. (Light mode keeps the single script line.) */
+body.dark-mode .signature {
+    position: static;
+    font-size: clamp(3.9rem, 7.8vw, 7rem);
+    line-height: 1.02;
+    color: #F4F5FA;
+    text-shadow: 0 2px 30px rgba(11, 18, 36, 0.7);
+    margin-bottom: 4px;
+}
+
+body.dark-mode .signature .sig-script {
+    display: block;
+}
+
+body.dark-mode .signature .sig-serif {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    letter-spacing: 1px;
+    line-height: 1.05;
+    margin-top: -0.28em;
+    color: #F4F5FA;
+}
+
+/* PORTFOLIO steps back to a small letterspaced label under the
+   name — the big word would cover the girl in the illustration. */
+body.dark-mode .big-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    color: #C9D4EC;
+    margin: 16px 0 12px;
+    line-height: 1;
+}
+
+body.dark-mode .big-text .spacer {
+    display: none;
+}
+
+body.dark-mode .subtitle {
+    position: static;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #C9D4EC;
+    margin-bottom: 0;
+}
+
+/* The old Me.png character is the background now — its wrapper
+   dissolves into the name block (display: contents). */
+body.dark-mode .character-wrapper {
+    display: contents;
+}
+
+body.dark-mode .character-img {
+    display: none;
+}
+
+body.dark-mode .home-bottom-content {
+    position: static;
+    transform: none;
+    width: 100%;
+    display: block;
+    padding: 0;
+}
+
+body.dark-mode .home-bottom-left {
+    text-align: left;
+}
+
+/* Badge + tagline sit under the name in the dark hero. */
+body.dark-mode .available-badge {
+    margin: 22px 0 16px;
+    background: rgba(11, 18, 36, 0.55);
+    border-color: rgba(244, 245, 250, 0.35);
+    color: #F4F5FA;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+body.dark-mode .available-badge .dot {
+    background-color: #91ACD5;
+    box-shadow: 0 0 0 3px rgba(145, 172, 213, 0.25);
+}
+
+body.dark-mode .home-tagline {
+    max-width: 460px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(244, 245, 250, 0.88);
+    text-shadow: 0 1px 14px rgba(11, 18, 36, 0.75);
+    margin-bottom: 0;
+}
+
+/* See My Work is replaced by the explore arrow in dark mode. */
+body.dark-mode .see-work-btn {
+    display: none;
+}
+
+/* Explore arrow: bottom centre, gently bouncing, with a label. */
+body.dark-mode .scroll-down-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 54px;
+    background: rgba(11, 18, 36, 0.45);
+    border: 1px solid rgba(244, 245, 250, 0.55);
+    color: #F4F5FA;
+    z-index: 5;
+    animation: hero-bounce 2.4s ease-in-out infinite;
+}
+
+body.dark-mode .scroll-down-btn:hover {
+    background: #91ACD5;
+    color: #0B1224;
+    border-color: #91ACD5;
+}
+
+body.dark-mode .scroll-down-btn::after {
+    content: 'Explore my work';
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(244, 245, 250, 0.85);
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(11, 18, 36, 0.8);
+}
+
+/* Socials: a minimal row at the bottom-right corner. */
+body.dark-mode .home-socials {
+    position: absolute;
+    right: 36px;
+    bottom: 34px;
+    z-index: 5;
+    text-align: right;
+}
+body.dark-mode .socials-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(244, 245, 250, 0.85);
+    margin-bottom: 12px;
+}
+
+body.dark-mode .socials-row {
+    justify-content: flex-end;
+}
+
+/* --- Dark hero navigation: fixed vertical column, right edge ---
+   Desktop only (>=1025px). At tablet/mobile the normal top bar
+   + hamburger take over again. */
+@media (min-width: 1025px) {
+    body.dark-mode .navbar {
+        top: 50%;
+        left: auto;
+        right: 36px;
+        transform: translateY(-50%);
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 20px;
+        max-width: none;
+    }
+
+    body.dark-mode .nav-links {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    body.dark-mode .nav-links a {
+        background: rgba(11, 18, 36, 0.55);
+        border: 1px solid rgba(244, 245, 250, 0.20);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-radius: 999px;
+        padding: 9px 20px;
+        min-width: 118px;
+        text-align: center;
+        color: rgba(244, 245, 250, 0.88);
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-shadow: none;
+    }
+
+    body.dark-mode .nav-links a.active {
+        background: rgba(145, 172, 213, 0.35);
+        color: #fff;
+    }
+
+    body.dark-mode .nav-links a:hover {
+        background: rgba(145, 172, 213, 0.25);
+        color: #fff;
+        border-color: rgba(244, 245, 250, 0.4);
+    }
+
+    body.dark-mode .hire-btn {
+        background: #91ACD5;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        color: #0B1224;
+        font-weight: 700;
+        padding: 10px 22px;
+    }
+
+    body.dark-mode .hire-btn:hover {
+        background: #AFA3D5;
+        border-color: transparent;
+        color: #0B1224;
+        transform: none;
+    }
+
+    body.dark-mode .nav-divider {
+        display: none;
+    }
+
+    body.dark-mode .nav-settings {
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(244, 245, 250, 0.35);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(244, 245, 250, 0.85);
+    }
+}
+
+/* --- Cinematic hero: tablet (769–1024px) ---
+   Full-bleed background stays; the name block narrows so the
+   girl remains visible, and the top bar + hamburger return. */
+@media (max-width: 1024px) {
+    body.dark-mode .center-stage {
+        width: min(480px, 52%);
+    }
+
+    body.dark-mode .signature {
+        font-size: clamp(3.1rem, 6.2vw, 4.6rem);
+    }
+
+    body.dark-mode .signature .sig-serif {
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    }
+
+    body.dark-mode .home-socials {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    body.dark-mode .scroll-down-btn {
+        bottom: 56px;
+    }
+}
+
+/* --- Cinematic hero: mobile (<=768px), dedicated composition ---
+   No full-bleed background: the name block sits on top, the
+   illustration appears as a rounded poster panel below it,
+   and the explore arrow stays at the bottom. */
+@media (max-width: 768px) {
+    body.dark-mode #home {
+        background-image: none;
+        background-color: #0B1224;
+        padding: 118px 20px 120px;
+    }
+
+    body.dark-mode .portfolio-container {
+        padding: 0;
+    }
+
+    body.dark-mode .center-stage {
+        width: 100%;
+    }
+
+    body.dark-mode .signature {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    body.dark-mode .signature .sig-serif {
+        font-size: clamp(2.2rem, 9vw, 3.3rem);
+    }
+
+    body.dark-mode .home-tagline {
+        font-size: 0.92rem;
+    }
+
+    body.dark-mode .home-socials {
+        position: static;
+        text-align: left;
+        margin-top: 22px;
+    }
+
+    body.dark-mode .socials-row {
+        justify-content: flex-start;
+    }
+
+    body.dark-mode .scroll-down-btn {
+        bottom: 30px;
+    }
+
+    body.dark-mode .dark-hero-mobile-img {
+        display: block;
+        width: min(680px, 100%);
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: 60% center;
+        border-radius: 18px;
+        border: 1px solid rgba(145, 172, 213, 0.25);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        margin: 34px auto 0;
+    }
+}
+
+/* --- Dark hero: phones + tablets (<=1024px), same photo + card layout as light ---
+   The dark desktop poster hero is untouched. The illustration
+   (cinematic-hero.jpg) is the photo; the card is dark frosted glass
+   to match the dark inner pages, with the light-blue accent for the
+   primary button. */
+@media (max-width: 1024px) {
+    body.dark-mode #home {
+        background-image: none;
+        background-color: #0B1224;
+        padding: 0;
+        min-height: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body.dark-mode .hero-photo {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 58vh;
+        height: 58svh;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+    body.dark-mode .hero-photo .dark-hero-mobile-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 28%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
+        aspect-ratio: auto;
+    }
+
+    body.dark-mode .hero-photo .hero-photo-light {
+        display: none;
+    }
+
+    body.dark-mode .hero-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 18, 36, 0.45) 0%, rgba(11, 18, 36, 0.05) 42%, rgba(11, 18, 36, 0.38) 100%);
+    }
+
+    body.dark-mode .center-stage {
+        display: block;
+        position: static;
+        margin: 0;
+        width: 100%;
+    }
+
+    body.dark-mode .signature {
+        position: absolute;
+        top: 88px;
+        left: 24px;
+        z-index: 3;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode .signature .sig-script {
+        font-size: clamp(3.4rem, 15vw, 5rem);
+    }
+
+    body.dark-mode .signature .sig-serif {
+        font-size: clamp(2.2rem, 10vw, 3.2rem);
+    }
+
+    body.dark-mode .big-text,
+    body.dark-mode .subtitle,
+    body.dark-mode .character-img,
+    body.dark-mode .available-badge,
+    body.dark-mode .scroll-down-btn {
+        display: none;
+    }
+
+    body.dark-mode .character-wrapper {
+        position: static;
+        transform: none;
+        margin-top: 0;
+    }
+
+    body.dark-mode .home-bottom-content {
+        display: flex;
+        flex-direction: column;
+        position: static;
+        transform: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        text-align: left;
+    }
+
+    body.dark-mode .home-bottom-left {
+        background: rgba(25, 39, 68, 0.78);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(145, 172, 213, 0.25);
+        border-radius: 24px;
+        padding: 30px 24px 24px;
+        margin: -56px 16px 0;
+        position: relative;
+        z-index: 2;
+        text-align: left;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode .home-bottom-left::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        height: 4px;
+        border-radius: 4px;
+        background: rgba(244, 245, 250, 0.4);
+    }
+
+    body.dark-mode .hero-card-role {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(244, 245, 250, 0.85);
+        margin-bottom: 14px;
+    }
+
+    body.dark-mode .hero-card-role span {
+        color: #fff;
+    }
+
+    body.dark-mode .home-tagline {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        line-height: 1.5;
+        color: #F4F5FA;
+        margin-bottom: 24px;
+    }
+
+    body.dark-mode .home-tagline::before {
+        content: "\201C";
+        display: block;
+        font-size: 2.4rem;
+        line-height: 0.5;
+        color: #91ACD5;
+        margin-bottom: 10px;
+    }
+
+    body.dark-mode .home-actions {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    body.dark-mode .see-work-btn {
+        display: inline-block;
+        background: #91ACD5;
+        color: #0B1224;
+        box-shadow: none;
+    }
+
+    body.dark-mode .hire-me-btn {
+        display: inline-block;
+        background: transparent;
+        color: #F4F5FA;
+        border: 1.5px solid rgba(244, 245, 250, 0.7);
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+    }
+
+    body.dark-mode .hero-card-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(244, 245, 250, 0.18);
+    }
+
+    body.dark-mode .hero-card-avail {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: rgba(244, 245, 250, 0.9);
+    }
+
+    body.dark-mode .hero-card-avail .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #91ACD5;
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    body.dark-mode .hero-card-contact {
+        color: #F4F5FA;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    body.dark-mode .home-socials {
+        position: static;
+        text-align: center;
+        margin-top: 24px;
+        padding-bottom: 28px;
+    }
+
+    body.dark-mode .socials-row {
+        justify-content: center;
+    }
+}
